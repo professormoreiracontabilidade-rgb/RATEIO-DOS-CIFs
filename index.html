@@ -5,464 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Professor Moreira Premium - Rateio dos CIF</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #071a3d;
-    color: #111827;
-    overflow: hidden;
-}
-.app {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(135deg, #071a3d, #0b2f6b);
-}
-.header {
-    height: 70px;
-    background: #061a3f;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
-    border-bottom: 4px solid #facc15;
-}
-.brand {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-.brand strong {
-    font-size: 23px;
-    letter-spacing: .4px;
-}
-.brand span {
-    font-size: 13px;
-    color: #fde68a;
-    font-weight: 700;
-}
-.headerTitle {
-    text-align: right;
-    font-weight: 900;
-    font-size: 18px;
-}
-.main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 43% 57%;
-    gap: 10px;
-    padding: 10px;
-    min-height: 0;
-}
-.questionPanel {
-    background: #ffffff;
-    border: 4px solid #0b2f6b;
-    border-radius: 18px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 25px rgba(0,0,0,.28);
-}
-.qHeader {
-    background: linear-gradient(90deg, #0b2f6b, #123f88);
-    color: white;
-    padding: 12px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.qHeader h2 {
-    margin: 0;
-    font-size: 21px;
-}
-.counter {
-    background: #facc15;
-    color: #111827;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-weight: 900;
-}
-.qContent {
-    padding: 18px;
-    overflow-y: auto;
-    flex: 1;
-    font-size: 18px;
-    line-height: 1.48;
-}
-.qText {
-    white-space: pre-line;
-    font-weight: 650;
-    margin-bottom: 16px;
-}
-.alt {
-    border: 2px solid #d1d5db;
-    background: #f8fafc;
-    border-radius: 13px;
-    padding: 11px 13px;
-    margin: 9px 0;
-    font-size: 18px;
-    font-weight: 850;
-}
-.nav {
-    height: 62px;
-    background: #f1f5f9;
-    border-top: 2px solid #dbeafe;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 8px;
-}
-button {
-    border: none;
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-weight: 900;
-    cursor: pointer;
-    font-size: 14px;
-    box-shadow: 0 4px 10px rgba(0,0,0,.15);
-}
-.primary {
-    background: #0b2f6b;
-    color: white;
-}
-.danger {
-    background: #b91c1c;
-    color: white;
-}
-.boardArea {
-    background: #eef6ff;
-    border: 4px solid #0b2f6b;
-    border-radius: 18px;
-    display: grid;
-    grid-template-columns: 1fr 128px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0,0,0,.28);
-}
-.boardWrap {
-    position: relative;
-    background: #ffffff;
-    margin: 14px;
-    border: 3px solid #0f172a;
-    border-radius: 14px;
-    overflow: hidden;
-}
-#board {
-    width: 100%;
-    height: 100%;
-    display: block;
-    background: #ffffff;
-    touch-action: none;
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 28 28"><path d="M4 24 L8 16 L20 4 L24 8 L12 20 Z" fill="%230b2f6b" stroke="black" stroke-width="1"/><circle cx="6" cy="22" r="2" fill="black"/></svg>') 3 22, crosshair;
-}
-.tools {
-    background: #f8fafc;
-    border-left: 3px solid #cbd5e1;
-    padding: 10px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow-y: auto;
-}
-.toolTitle {
-    font-size: 12px;
-    font-weight: 900;
-    color: #0b2f6b;
-    text-align: center;
-    margin: 2px 0;
-}
-.tool {
-    min-height: 42px;
-    border-radius: 12px;
-    font-size: 12px;
-    padding: 8px;
-}
-.blue { background:#0a3d91; color:white; }
-.red { background:#dc2626; color:white; }
-.black { background:#111827; color:white; }
-.size { background:#dbeafe; color:#0b2f6b; border:1px solid #0b2f6b; }
-.line { background:#e0f2fe; color:#0b2f6b; border:1px solid #0b2f6b; }
-.eraser { background:#e5e7eb; color:#111827; }
-.clear { background:#7f1d1d; color:white; }
-.footer {
-    height: 32px;
-    color: #e0f2fe;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 22px;
-    font-size: 13px;
-    font-weight: 800;
-}
-@media(max-width: 900px) {
-    body { overflow: auto; }
-    .app { height: auto; min-height: 100vh; }
-    .main { grid-template-columns: 1fr; }
-    .questionPanel { min-height: 620px; }
-    .boardArea { min-height: 620px; grid-template-columns: 1fr 105px; }
-}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#071a3d;color:#111827;overflow:hidden;}
+.app{width:100vw;height:100vh;display:flex;flex-direction:column;background:linear-gradient(135deg,#071a3d,#0b2f6b);}
+.header{height:70px;background:#061a3f;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:4px solid #facc15;}
+.brand{display:flex;flex-direction:column;gap:2px;}
+.brand strong{font-size:23px;letter-spacing:.4px;}
+.brand span{font-size:13px;color:#fde68a;font-weight:700;}
+.headerTitle{text-align:right;font-weight:900;font-size:18px;}
+.main{flex:1;display:grid;grid-template-columns:43% 57%;gap:10px;padding:10px;min-height:0;}
+.questionPanel{background:#fff;border:4px solid #0b2f6b;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 25px rgba(0,0,0,.28);}
+.qHeader{background:linear-gradient(90deg,#0b2f6b,#123f88);color:white;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+.qHeader h2{margin:0;font-size:21px;}
+.counter{background:#facc15;color:#111827;padding:6px 14px;border-radius:999px;font-weight:900;}
+.qContentWrap{position:relative;flex:1;min-height:0;background:#fff;}
+.qContent{position:absolute;inset:0;padding:18px;overflow-y:auto;font-size:17px;line-height:1.42;}
+.qText{white-space:pre-line;font-weight:650;margin-bottom:14px;}
+.alt{border:2px solid #d1d5db;background:#f8fafc;border-radius:13px;padding:10px 12px;margin:8px 0;font-size:17px;font-weight:850;}
+#questionInk{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 28 28"><path d="M4 24 L8 16 L20 4 L24 8 L12 20 Z" fill="%23facc15" stroke="black" stroke-width="1"/><circle cx="6" cy="22" r="2" fill="black"/></svg>') 3 22,crosshair;z-index:5;}
+.nav{height:62px;background:#f1f5f9;border-top:2px solid #dbeafe;display:flex;align-items:center;justify-content:space-around;padding:8px;gap:6px;}
+button{border:none;border-radius:12px;padding:10px 13px;font-weight:900;cursor:pointer;font-size:13px;box-shadow:0 4px 10px rgba(0,0,0,.15);}
+.primary{background:#0b2f6b;color:white;}.danger{background:#b91c1c;color:white;}.yellow{background:#facc15;color:#111827;}
+.boardArea{background:#eef6ff;border:4px solid #0b2f6b;border-radius:18px;display:grid;grid-template-columns:1fr 128px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.28);}
+.boardWrap{position:relative;background:#fff;margin:14px;border:3px solid #0f172a;border-radius:14px;overflow:hidden;}
+#board{width:100%;height:100%;display:block;background:#fff;touch-action:none;cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 28 28"><path d="M4 24 L8 16 L20 4 L24 8 L12 20 Z" fill="%230b2f6b" stroke="black" stroke-width="1"/><circle cx="6" cy="22" r="2" fill="black"/></svg>') 3 22,crosshair;}
+.tools{background:#f8fafc;border-left:3px solid #cbd5e1;padding:10px 8px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;}
+.toolTitle{font-size:12px;font-weight:900;color:#0b2f6b;text-align:center;margin:2px 0;}
+.tool{min-height:40px;border-radius:12px;font-size:12px;padding:8px;}.blue{background:#0a3d91;color:white;}.red{background:#dc2626;color:white;}.black{background:#111827;color:white;}.size{background:#dbeafe;color:#0b2f6b;border:1px solid #0b2f6b;}.line{background:#e0f2fe;color:#0b2f6b;border:1px solid #0b2f6b;}.eraser{background:#e5e7eb;color:#111827;}.clear{background:#7f1d1d;color:white;}.mark{background:#fde68a;color:#111827;border:1px solid #ca8a04;}
+.footer{height:32px;color:#e0f2fe;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:800;}
+@media(max-width:900px){body{overflow:auto}.app{height:auto;min-height:100vh}.main{grid-template-columns:1fr}.questionPanel{min-height:620px}.boardArea{min-height:620px;grid-template-columns:1fr 105px}.header{height:auto;min-height:70px;gap:10px}.brand strong{font-size:18px}.headerTitle{font-size:15px}.nav{flex-wrap:wrap;height:auto}}
 </style>
 </head>
 <body>
 <div class="app">
-    <header class="header">
-        <div class="brand">
-            <strong>Curso de Contabilidade Professor Moreira</strong>
-            <span>WhatsApp: (61) 98532-3574 • Padrão Premium</span>
-        </div>
-        <div class="headerTitle">Rateio dos CIF<br>Questões de Contabilidade de Custos</div>
-    </header>
-
-    <main class="main">
-        <section class="questionPanel">
-            <div class="qHeader">
-                <h2 id="qTitle">Questão 1</h2>
-                <div class="counter" id="counter">1 / 10</div>
-            </div>
-            <div class="qContent">
-                <div id="qText" class="qText"></div>
-                <div id="alternatives"></div>
-            </div>
-            <div class="nav">
-                <button class="primary" onclick="previousQuestion()">⬅ Anterior</button>
-                <button class="danger" onclick="restart()">Reiniciar</button>
-                <button class="primary" onclick="nextQuestion()">Próxima ➡</button>
-            </div>
-        </section>
-
-        <section class="boardArea">
-            <div class="boardWrap">
-                <canvas id="board"></canvas>
-            </div>
-            <aside class="tools">
-                <div class="toolTitle">CANETAS</div>
-                <button class="tool blue" onclick="setPen('#0a3d91')">Azul</button>
-                <button class="tool red" onclick="setPen('#dc2626')">Vermelha</button>
-                <button class="tool black" onclick="setPen('#111827')">Preta</button>
-                <div class="toolTitle">ESPESSURA</div>
-                <button class="tool size" onclick="setSize(2)">Fina</button>
-                <button class="tool size" onclick="setSize(4)">Média</button>
-                <div class="toolTitle">RETAS</div>
-                <button class="tool line" onclick="setLineMode('horizontal')">Reta Horizontal</button>
-                <button class="tool line" onclick="setLineMode('vertical')">Reta Vertical</button>
-                <div class="toolTitle">LIMPEZA</div>
-                <button class="tool eraser" onclick="setEraser()">Borracha</button>
-                <button class="tool clear" onclick="clearBoard()">Limpar Lousa</button>
-            </aside>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <span>Professor Moreira • Mapas Mentais Contábeis</span>
-        <span>Foco • Disciplina • Resultado</span>
-    </footer>
-</div>
-
+<header class="header"><div class="brand"><strong>Curso de Contabilidade Professor Moreira</strong><span>WhatsApp: (61) 98532-3574 • Padrão Premium</span></div><div class="headerTitle">Rateio dos CIF<br>Questões de Contabilidade de Custos</div></header>
+<main class="main">
+<section class="questionPanel">
+<div class="qHeader"><h2 id="qTitle">Questão 1</h2><div class="counter" id="counter">1 / 10</div></div>
+<div class="qContentWrap"><div class="qContent" id="qScroll"><div id="qText" class="qText"></div><div id="alternatives"></div></div><canvas id="questionInk"></canvas></div>
+<div class="nav"><button class="primary" onclick="previousQuestion()">⬅ Anterior</button><button class="yellow" onclick="clearQuestionInk()">Limpar Questão</button><button class="danger" onclick="restart()">Reiniciar</button><button class="primary" onclick="nextQuestion()">Próxima ➡</button></div>
+</section>
+<section class="boardArea"><div class="boardWrap"><canvas id="board"></canvas></div><aside class="tools">
+<div class="toolTitle">CANETAS</div><button class="tool blue" onclick="setPen('#0a3d91')">Azul</button><button class="tool red" onclick="setPen('#dc2626')">Vermelha</button><button class="tool black" onclick="setPen('#111827')">Preta</button>
+<div class="toolTitle">GRIFO</div><button class="tool mark" onclick="setHighlighter()">Marca-texto</button>
+<div class="toolTitle">ESPESSURA</div><button class="tool size" onclick="setSize(3)">Fina</button><button class="tool size" onclick="setSize(5)">Média</button>
+<div class="toolTitle">RETAS</div><button class="tool line" onclick="setLineMode('horizontal')">Reta Horizontal</button><button class="tool line" onclick="setLineMode('vertical')">Reta Vertical</button>
+<div class="toolTitle">LIMPEZA</div><button class="tool eraser" onclick="setEraser()">Borracha</button><button class="tool clear" onclick="clearBoard()">Limpar Lousa</button>
+</aside></section>
+</main><footer class="footer"><span>Professor Moreira • Mapas Mentais Contábeis</span><span>Foco • Disciplina • Resultado</span></footer></div>
 <script>
-const questions = [{"title": "Questão 1", "text": "A Indústria de Calçados Couro Fino Ltda. produz dois modelos de calçados: Botas e Sapatos. Em determinado período, os custos diretos de cada produto e o volume de produção foram os seguintes:\n\n• Botas: Matéria-Prima de R$ 40.000, Mão de Obra Direta (MOD) de R$ 20.000 e 1.000 unidades produzidas.\n• Sapatos: Matéria-Prima de R$ 30.000, Mão de Obra Direta (MOD) de R$ 10.000 e 2.000 unidades produzidas.\n\nOs Custos Indiretos de Fabricação (CIF) totais do período somaram R$ 30.000. Sabendo que a empresa adota o custo de Mão de Obra Direta (MOD) como base de rateio para os custos indiretos e que incorreu em R$ 12.000 de despesas comerciais, assinale a opção que apresenta, respectivamente, o Custo Total e o Custo Unitário das Botas.", "alts": ["A) R$ 70.000 e R$ 70,00", "B) R$ 60.000 e R$ 60,00", "C) R$ 80.000 e R$ 80,00", "D) R$ 88.000 e R$ 88,00"]}, {"title": "Questão 2", "text": "A Cia. Metalúrgica Força Pura fabrica dois componentes automotivos: Eixos e Engrenagens. No mês de abril, os registros internos apontaram os seguintes dados de produção:\n\n• Eixos: Matéria-Prima de R$ 100.000, MOD de R$ 50.000 e 5.000 peças fabricadas.\n• Engrenagens: Matéria-Prima de R$ 60.000, MOD de R$ 30.000 e 3.000 peças fabricadas.\n\nOs Custos Indiretos de Fabricação (CIF) da planta industrial totalizaram R$ 40.000 no mês. A empresa utiliza o gasto com Matéria-Prima como critério de rateio dos CIF. Adicionalmente, o setor de faturamento registrou R$ 15.000 de despesas administrativas. Diante disso, o Custo Total e o Custo Unitário do produto Engrenagens são, respectivamente:", "alts": ["A) R$ 75.000 e R$ 25,00", "B) R$ 105.000 e R$ 35,00", "C) R$ 90.000 e R$ 30,00", "D) R$ 110.000 e R$ 36,67"]}, {"title": "Questão 3", "text": "A Doceria Delícia Caseira S.A. produz dois tipos de doces em escala industrial: Ovos de Páscoa e Caixas de Bombom. Em abril, os custos primários e a produção foram informados conforme segue:\n\n• Ovos de Páscoa: Matéria-Prima de R$ 15.000, MOD de R$ 8.000 e 1.000 unidades produzidas.\n• Caixas de Bombom: Matéria-Prima de R$ 25.000, MOD de R$ 12.000 e 4.000 unidades produzidas.\n\nO total de Custos Indiretos de Fabricação (CIF) a ratear foi de R$ 20.000, e a empresa definiu que o rateio deve ser feito proporcionalmente à Quantidade Produzida de cada item. O departamento de marketing consumiu R$ 6.000 em anúncios. O Custo Total e o Custo Unitário das Caixas de Bombom equivalem a:", "alts": ["A) R$ 37.000 e R$ 9,25", "B) R$ 53.000 e R$ 13,25", "C) R$ 57.000 e R$ 14,25", "D) R$ 41.000 e R$ 10,25"]}, {"title": "Questão 4", "text": "A Indústria Têxtil Fio de Ouro Ltda. confecciona Camisas Polo e Calças Jeans. Durante o período regulamentar, foram coletados os seguintes dados do chão de fábrica:\n\n• Camisas Polo: Matéria-Prima de R$ 50.000, MOD de R$ 30.000 e 2.500 unidades acabadas.\n• Calças Jeans: Matéria-Prima de R$ 70.000, MOD de R$ 50.000 e 1.500 unidades acabadas.\n\nOs Custos Indiretos de Fabricação (CIF) do galpão industrial somaram R$ 24.000. Sabendo que a diretoria estipulou o total de Custos Diretos (Matéria-Prima + MOD) como a base para a distribuição dos CIF e que houve um gasto de R$ 10.000 com juros bancários, assinale a opção que indica o Custo Total e o Custo Unitário das Camisas Polo.", "alts": ["A) R$ 80.000 e R$ 32,00", "B) R$ 93.600 e R$ 37,44", "C) R$ 134.400 e R$ 89,60", "D) R$ 89.600 e R$ 35,84"]}, {"title": "Questão 5", "text": "A fábrica de móveis Estilo Real S.A. produz Mesas e Armários. No último trimestre, registrou as seguintes informações sobre seus custos diretos e volumes:\n\n• Mesas: Matéria-Prima de R$ 120.000, MOD de R$ 40.000 e 400 unidades produzidas.\n• Armários: Matéria-Prima de R$ 180.000, MOD de R$ 80.000 e 200 unidades produzidas.\n\nO CIF total do período foi de R$ 60.000. O critério de partilha dos custos indiretos adotado pela contabilidade é a Mão de Obra Direta (MOD). Fora do ambiente fabril, a empresa teve R$ 18.000 de despesas com o aluguel do showroom de vendas. O Custo Total e o Custo Unitário dos Armários totalizam, respectivamente:", "alts": ["A) R$ 300.000 e R$ 1.500,00", "B) R$ 260.000 e R$ 1.300,00", "C) R$ 280.000 e R$ 1.400,00", "D) R$ 312.000 e R$ 1.560,00"]}, {"title": "Questão 6", "text": "A Indústria Química Reação Certa Ltda. trabalha na fabricação de dois produtos: Detergentes e Desinfetantes. Os relatórios mensais apontaram os dados abaixo:\n\n• Detergentes: Matéria-Prima de R$ 200.000, MOD de R$ 60.000 e 50.000 galões produzidos.\n• Desinfetantes: Matéria-Prima de R$ 30.000, MOD de R$ 90.000 e 25.000 galões produzidos.\n\nO montante de CIF apurado no mês foi de R$ 75.000, cuja distribuição deve ser efetuada com base no consumo de Matéria-Prima. Despesas com honorários da diretoria administrativa somaram R$ 20.000. Indique os valores corretos de Custo Total e Custo Unitário do produto Detergentes.", "alts": ["A) R$ 310.000 e R$ 6,20", "B) R$ 260.000 e R$ 5,20", "C) R$ 290.000 e R$ 5,80", "D) R$ 268.000 e R$ 5,36"]}, {"title": "Questão 7", "text": "A fábrica de Brinquedos Alegria S.A. produz dois modelos de brinquedos de plástico: Carrinhos e Bonecas. No encerramento do período, os dados coletados foram:\n\n• Carrinhos: Matéria-Prima de R$ 45.000, MOD de R$ 15.000 e 3.000 unidades fabricadas.\n• Bonecas: Matéria-Prima de R$ 35.000, MOD de R$ 25.000 e 2.000 unidades fabricadas.\n\nOs Custos Indiretos de Fabricação (CIF) totais foram de R$ 16.000. O departamento de contabilidade utiliza a Quantidade Produzida como base de rateio. No mesmo mês, a assessoria jurídica da sede cobrou R$ 8.000 de honorários. Determine o Custo Total de Produção e o Custo Unitário das Bonecas.", "alts": ["A) R$ 60.000 e R$ 30,00", "B) R$ 66.400 e R$ 33,20", "C) R$ 68.000 e R$ 34,00", "D) R$ 69.600 e R$ 34,80"]}, {"title": "Questão 8", "text": "A gráfica e editora Impressão Digital S.A. produz dois tipos de materiais didáticos: Apostilas e Livros. Os gastos diretos apurados no fechamento do lote foram:\n\n• Apostilas: Matéria-Prima de R$ 16.000, MOD de R$ 10.000 e 1.000 unidades produzidas.\n• Livros: Matéria-Prima de R$ 24.000, MOD de R$ 14.000 e 500 unidades produzidas.\n\nOs CIF totais do período somaram R$ 12.000. A gerência determinou que a distribuição dos CIF deve ser realizada com base no total de Custos Diretos (Matéria-Prima + MOD). O setor comercial teve despesas com frete de entrega no valor de R$ 4.000. O Custo Total e o Custo Unitário das Apostilas são, respectivamente:", "alts": ["A) R$ 30.875 e R$ 30,88", "B) R$ 30.160 e R$ 30,16", "C) R$ 26.000 e R$ 26,00", "D) R$ 31.200 e R$ 31,20"]}, {"title": "Questão 9", "text": "A Indústria de Alimentos Conservas do Vale S.A. produz Geleia de Morango e Geleia de Framboesa. O relatório técnico indicou os seguintes valores de custos primários:\n\n• Geleia de Morango: Matéria-Prima de R$ 30.000, MOD de R$ 12.000 e 6.000 potes produzidos.\n• Geleia de Framboesa: Matéria-Prima de R$ 50.000, MOD de R$ 18.000 e 4.000 potes produzidos.\n\nOs Custos Indiretos de Fabricação (CIF) da fábrica somaram R$ 25.000 e devem ser distribuídos tomando a Mão de Obra Direta (MOD) como base de rateio. Sabendo que a empresa registrou R$ 9.000 de despesas administrativas gerais, o Custo Total de Produção e o Custo Unitário da Geleia de Morango são:", "alts": ["A) R$ 52.000 e R$ 8,67", "B) R$ 42.000 e R$ 7,00", "C) R$ 55.600 e R$ 9,27", "D) R$ 57.000 e R$ 9,50"]}, {"title": "Questão 10", "text": "A Metalúrgica Soluções de Aço Ltda. fabrica Vigas de Aço e Chapas Metálicas. Em junho, a produção registrou as seguintes ocorrências de gastos diretos:\n\n• Vigas de Aço: Matéria-Prima de R$ 80.000, MOD de R$ 40.000 e 200 unidades produzidas.\n• Chapas Metálicas: Matéria-Prima de R$ 40.000, MOD de R$ 20.000 e 300 unidades produzidas.\n\nOs Custos Indiretos de Fabricação (CIF) totais da metalúrgica totalizaram R$ 36.000. O critério definido para o rateio dos custos indiretos é o gasto com Matéria-Prima. Adicionalmente, foram contabilizados R$ 11.000 com tributos e despesas do escritório administrativo. O Custo Total da Produção e o Custo Unitário de cada unidade de Vigas de Aço equivalem a:", "alts": ["A) R$ 151.333 e R$ 756,67", "B) R$ 120.000 e R$ 600,00", "C) R$ 144.000 e R$ 720,00", "D) R$ 140.000 e R$ 700,00"]}];
-
-let current = 0;
-
-function renderQuestion() {
-    const q = questions[current];
-    document.getElementById('qTitle').textContent = q.title;
-    document.getElementById('counter').textContent = (current + 1) + ' / ' + questions.length;
-    document.getElementById('qText').textContent = q.text;
-    document.getElementById('alternatives').innerHTML = q.alts.map(a => `<div class="alt">${a}</div>`).join('');
-}
-
-function nextQuestion() {
-    if (current < questions.length - 1) {
-        current++;
-        renderQuestion();
-        clearBoard();
-    }
-}
-
-function previousQuestion() {
-    if (current > 0) {
-        current--;
-        renderQuestion();
-        clearBoard();
-    }
-}
-
-function restart() {
-    current = 0;
-    renderQuestion();
-    clearBoard();
-}
-
-const canvas = document.getElementById('board');
-const ctx = canvas.getContext('2d');
-
-let drawing = false;
-let penColor = '#111827';
-let penSize = 2;
-let composite = 'source-over';
-let mode = 'pen';
-let lastPoint = null;
-let currentPoint = null;
-let lineStart = null;
-
-function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    const temp = document.createElement('canvas');
-    temp.width = canvas.width;
-    temp.height = canvas.height;
-    if (canvas.width && canvas.height) {
-        temp.getContext('2d').drawImage(canvas, 0, 0);
-    }
-    canvas.width = Math.max(1, Math.floor(rect.width));
-    canvas.height = Math.max(1, Math.floor(rect.height));
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    if (temp.width && temp.height) {
-        ctx.drawImage(temp, 0, 0, canvas.width, canvas.height);
-    }
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-}
-
-function getPoint(e) {
-    const rect = canvas.getBoundingClientRect();
-    let clientX, clientY;
-    if (e.changedTouches && e.changedTouches.length) {
-        clientX = e.changedTouches[0].clientX;
-        clientY = e.changedTouches[0].clientY;
-    } else if (e.touches && e.touches.length) {
-        clientX = e.touches[0].clientX;
-        clientY = e.touches[0].clientY;
-    } else {
-        clientX = e.clientX;
-        clientY = e.clientY;
-    }
-    return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-    };
-}
-
-function startDraw(e) {
-    e.preventDefault();
-    const p = getPoint(e);
-    drawing = true;
-
-    if (mode === 'lineH' || mode === 'lineV') {
-        lineStart = p;
-        return;
-    }
-
-    lastPoint = p;
-    currentPoint = p;
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-}
-
-function draw(e) {
-    if (!drawing) return;
-    e.preventDefault();
-
-    if (mode === 'lineH' || mode === 'lineV') return;
-
-    const p = getPoint(e);
-
-    const smooth = {
-        x: currentPoint.x * 0.82 + p.x * 0.18,
-        y: currentPoint.y * 0.82 + p.y * 0.18
-    };
-
-    const mid = {
-        x: (lastPoint.x + smooth.x) / 2,
-        y: (lastPoint.y + smooth.y) / 2
-    };
-
-    ctx.globalCompositeOperation = composite;
-    ctx.strokeStyle = penColor;
-    ctx.lineWidth = penSize;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.quadraticCurveTo(lastPoint.x, lastPoint.y, mid.x, mid.y);
-    ctx.stroke();
-
-    lastPoint = smooth;
-    currentPoint = smooth;
-}
-
-function endDraw(e) {
-    if (!drawing) return;
-    e.preventDefault();
-
-    if ((mode === 'lineH' || mode === 'lineV') && lineStart) {
-        const p = getPoint(e);
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.strokeStyle = penColor;
-        ctx.lineWidth = penSize;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-
-        if (mode === 'lineH') {
-            ctx.moveTo(lineStart.x, lineStart.y);
-            ctx.lineTo(p.x, lineStart.y);
-        } else {
-            ctx.moveTo(lineStart.x, lineStart.y);
-            ctx.lineTo(lineStart.x, p.y);
-        }
-
-        ctx.stroke();
-        mode = 'pen';
-        lineStart = null;
-    }
-
-    drawing = false;
-    lastPoint = null;
-    currentPoint = null;
-}
-
-function setPen(color) {
-    penColor = color;
-    composite = 'source-over';
-    mode = 'pen';
-}
-
-function setSize(size) {
-    penSize = size;
-    mode = 'pen';
-}
-
-function setLineMode(direction) {
-    composite = 'source-over';
-    mode = direction === 'horizontal' ? 'lineH' : 'lineV';
-}
-
-function setEraser() {
-    composite = 'destination-out';
-    penSize = 16;
-    mode = 'pen';
-}
-
-function clearBoard() {
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-}
-
-canvas.addEventListener('mousedown', startDraw);
-canvas.addEventListener('mousemove', draw);
-canvas.addEventListener('mouseup', endDraw);
-canvas.addEventListener('mouseleave', endDraw);
-canvas.addEventListener('touchstart', startDraw, { passive: false });
-canvas.addEventListener('touchmove', draw, { passive: false });
-canvas.addEventListener('touchend', endDraw, { passive: false });
-
-window.addEventListener('resize', resizeCanvas);
-setTimeout(resizeCanvas, 150);
-renderQuestion();
+const questions=[{"title":"Questão 1","text":"A Indústria de Calçados Couro Fino Ltda. produz dois modelos de calçados: Botas e Sapatos. Em determinado período, os custos diretos de cada produto e o volume de produção foram os seguintes:\n\n• Botas: Matéria-Prima de R$ 40.000, Mão de Obra Direta (MOD) de R$ 20.000 e 1.000 unidades produzidas.\n• Sapatos: Matéria-Prima de R$ 30.000, Mão de Obra Direta (MOD) de R$ 10.000 e 2.000 unidades produzidas.\n\nOs Custos Indiretos de Fabricação (CIF) totais do período somaram R$ 30.000. Sabendo que a empresa adota o custo de Mão de Obra Direta (MOD) como base de rateio para os custos indiretos e que incorreu em R$ 12.000 de despesas comerciais, assinale a opção que apresenta, respectivamente, o Custo Total e o Custo Unitário das Botas.","alts":["A) R$ 70.000 e R$ 70,00","B) R$ 60.000 e R$ 60,00","C) R$ 80.000 e R$ 80,00","D) R$ 88.000 e R$ 88,00"]},{"title":"Questão 2","text":"A Cia. Metalúrgica Força Pura fabrica dois componentes automotivos: Eixos e Engrenagens. No mês de abril, os registros internos apontaram os seguintes dados de produção:\n\n• Eixos: Matéria-Prima de R$ 100.000, MOD de R$ 50.000 e 5.000 peças fabricadas.\n• Engrenagens: Matéria-Prima de R$ 60.000, MOD de R$ 30.000 e 3.000 peças fabricadas.\n\nOs Custos Indiretos de Fabricação (CIF) da planta industrial totalizaram R$ 40.000 no mês. A empresa utiliza o gasto com Matéria-Prima como critério de rateio dos CIF. Adicionalmente, o setor de faturamento registrou R$ 15.000 de despesas administrativas. Diante disso, o Custo Total e o Custo Unitário do produto Engrenagens são, respectivamente:","alts":["A) R$ 75.000 e R$ 25,00","B) R$ 105.000 e R$ 35,00","C) R$ 90.000 e R$ 30,00","D) R$ 110.000 e R$ 36,67"]},{"title":"Questão 3","text":"A Doceria Delícia Caseira S.A. produz dois tipos de doces em escala industrial: Ovos de Páscoa e Caixas de Bombom. Em abril, os custos primários e a produção foram informados conforme segue:\n\n• Ovos de Páscoa: Matéria-Prima de R$ 15.000, MOD de R$ 8.000 e 1.000 unidades produzidas.\n• Caixas de Bombom: Matéria-Prima de R$ 25.000, MOD de R$ 12.000 e 4.000 unidades produzidas.\n\nO total de Custos Indiretos de Fabricação (CIF) a ratear foi de R$ 20.000, e a empresa definiu que o rateio deve ser feito proporcionalmente à Quantidade Produzida de cada item. O departamento de marketing consumiu R$ 6.000 em anúncios. O Custo Total e o Custo Unitário das Caixas de Bombom equivalem a:","alts":["A) R$ 37.000 e R$ 9,25","B) R$ 53.000 e R$ 13,25","C) R$ 57.000 e R$ 14,25","D) R$ 41.000 e R$ 10,25"]},{"title":"Questão 4","text":"A Indústria Têxtil Fio de Ouro Ltda. confecciona Camisas Polo e Calças Jeans. Durante o período regulamentar, foram coletados os seguintes dados do chão de fábrica:\n\n• Camisas Polo: Matéria-Prima de R$ 50.000, MOD de R$ 30.000 e 2.500 unidades acabadas.\n• Calças Jeans: Matéria-Prima de R$ 70.000, MOD de R$ 50.000 e 1.500 unidades acabadas.\n\nOs Custos Indiretos de Fabricação (CIF) do galpão industrial somaram R$ 24.000. Sabendo que a diretoria estipulou o total de Custos Diretos (Matéria-Prima + MOD) como a base para a distribuição dos CIF e que houve um gasto de R$ 10.000 com juros bancários, assinale a opção que indica o Custo Total e o Custo Unitário das Camisas Polo.","alts":["A) R$ 80.000 e R$ 32,00","B) R$ 93.600 e R$ 37,44","C) R$ 134.400 e R$ 89,60","D) R$ 89.600 e R$ 35,84"]},{"title":"Questão 5","text":"A fábrica de móveis Estilo Real S.A. produz Mesas e Armários. No último trimestre, registrou as seguintes informações sobre seus custos diretos e volumes:\n\n• Mesas: Matéria-Prima de R$ 120.000, MOD de R$ 40.000 e 400 unidades produzidas.\n• Armários: Matéria-Prima de R$ 180.000, MOD de R$ 80.000 e 200 unidades produzidas.\n\nO CIF total do período foi de R$ 60.000. O critério de partilha dos custos indiretos adotado pela contabilidade é a Mão de Obra Direta (MOD). Fora do ambiente fabril, a empresa teve R$ 18.000 de despesas com o aluguel do showroom de vendas. O Custo Total e o Custo Unitário dos Armários totalizam, respectivamente:","alts":["A) R$ 300.000 e R$ 1.500,00","B) R$ 260.000 e R$ 1.300,00","C) R$ 280.000 e R$ 1.400,00","D) R$ 312.000 e R$ 1.560,00"]},{"title":"Questão 6","text":"A Indústria Química Reação Certa Ltda. trabalha na fabricação de dois produtos: Detergentes e Desinfetantes. Os relatórios mensais apontaram os dados abaixo:\n\n• Detergentes: Matéria-Prima de R$ 200.000, MOD de R$ 60.000 e 50.000 galões produzidos.\n• Desinfetantes: Matéria-Prima de R$ 30.000, MOD de R$ 90.000 e 25.000 galões produzidos.\n\nO montante de CIF apurado no mês foi de R$ 75.000, cuja distribuição deve ser efetuada com base no consumo de Matéria-Prima. Despesas com honorários da diretoria administrativa somaram R$ 20.000. Indique os valores corretos de Custo Total e Custo Unitário do produto Detergentes.","alts":["A) R$ 310.000 e R$ 6,20","B) R$ 260.000 e R$ 5,20","C) R$ 290.000 e R$ 5,80","D) R$ 268.000 e R$ 5,36"]},{"title":"Questão 7","text":"A fábrica de Brinquedos Alegria S.A. produz dois modelos de brinquedos de plástico: Carrinhos e Bonecas. No encerramento do período, os dados coletados foram:\n\n• Carrinhos: Matéria-Prima de R$ 45.000, MOD de R$ 15.000 e 3.000 unidades fabricadas.\n• Bonecas: Matéria-Prima de R$ 35.000, MOD de R$ 25.000 e 2.000 unidades fabricadas.\n\nOs Custos Indiretos de Fabricação (CIF) totais foram de R$ 16.000. O departamento de contabilidade utiliza a Quantidade Produzida como base de rateio. No mesmo mês, a assessoria jurídica da sede cobrou R$ 8.000 de honorários. Determine o Custo Total de Produção e o Custo Unitário das Bonecas.","alts":["A) R$ 60.000 e R$ 30,00","B) R$ 66.400 e R$ 33,20","C) R$ 68.000 e R$ 34,00","D) R$ 69.600 e R$ 34,80"]},{"title":"Questão 8","text":"A gráfica e editora Impressão Digital S.A. produz dois tipos de materiais didáticos: Apostilas e Livros. Os gastos diretos apurados no fechamento do lote foram:\n\n• Apostilas: Matéria-Prima de R$ 16.000, MOD de R$ 10.000 e 1.000 unidades produzidas.\n• Livros: Matéria-Prima de R$ 24.000, MOD de R$ 14.000 e 500 unidades produzidas.\n\nOs CIF totais do período somaram R$ 12.000. A gerência determinou que a distribuição dos CIF deve ser realizada com base no total de Custos Diretos (Matéria-Prima + MOD). O setor comercial teve despesas com frete de entrega no valor de R$ 4.000. O Custo Total e o Custo Unitário das Apostilas são, respectivamente:","alts":["A) R$ 30.875 e R$ 30,88","B) R$ 30.160 e R$ 30,16","C) R$ 26.000 e R$ 26,00","D) R$ 31.200 e R$ 31,20"]},{"title":"Questão 9","text":"A Indústria de Alimentos Conservas do Vale S.A. produz Geleia de Morango e Geleia de Framboesa. O relatório técnico indicou os seguintes valores de custos primários:\n\n• Geleia de Morango: Matéria-Prima de R$ 30.000, MOD de R$ 12.000 e 6.000 potes produzidos.\n• Geleia de Framboesa: Matéria-Prima de R$ 50.000, MOD de R$ 18.000 e 4.000 potes produzidos.\n\nOs Custos Indiretos de Fabricação (CIF) da fábrica somaram R$ 25.000 e devem ser distribuídos tomando a Mão de Obra Direta (MOD) como base de rateio. Sabendo que a empresa registrou R$ 9.000 de despesas administrativas gerais, o Custo Total de Produção e o Custo Unitário da Geleia de Morango são:","alts":["A) R$ 52.000 e R$ 8,67","B) R$ 42.000 e R$ 7,00","C) R$ 55.600 e R$ 9,27","D) R$ 57.000 e R$ 9,50"]},{"title":"Questão 10","text":"A Metalúrgica Soluções de Aço Ltda. fabrica Vigas de Aço e Chapas Metálicas. Em junho, a produção registrou as seguintes ocorrências de gastos diretos:\n\n• Vigas de Aço: Matéria-Prima de R$ 80.000, MOD de R$ 40.000 e 200 unidades produzidas.\n• Chapas Metálicas: Matéria-Prima de R$ 40.000, MOD de R$ 20.000 e 300 unidades produzidas.\n\nOs Custos Indiretos de Fabricação (CIF) totais da metalúrgica totalizaram R$ 36.000. O critério definido para o rateio dos custos indiretos é o gasto com Matéria-Prima. Adicionalmente, foram contabilizados R$ 11.000 com tributos e despesas do escritório administrativo. O Custo Total da Produção e o Custo Unitário de cada unidade de Vigas de Aço equivalem a:","alts":["A) R$ 151.333 e R$ 756,67","B) R$ 120.000 e R$ 600,00","C) R$ 144.000 e R$ 720,00","D) R$ 140.000 e R$ 700,00"]}];
+let current=0;
+function renderQuestion(){const q=questions[current];document.getElementById('qTitle').textContent=q.title;document.getElementById('counter').textContent=(current+1)+' / '+questions.length;document.getElementById('qText').textContent=q.text;document.getElementById('alternatives').innerHTML=q.alts.map(a=>`<div class="alt">${a}</div>`).join('');clearQuestionInk();setTimeout(resizeAll,60)}
+function nextQuestion(){if(current<questions.length-1){current++;renderQuestion();clearBoard()}}
+function previousQuestion(){if(current>0){current--;renderQuestion();clearBoard()}}
+function restart(){current=0;renderQuestion();clearBoard();clearQuestionInk()}
+const board=document.getElementById('board'),bctx=board.getContext('2d');const qInk=document.getElementById('questionInk'),qctx=qInk.getContext('2d');let activeCanvas=board,activeCtx=bctx;
+let drawing=false,penColor='#111827',penSize=3,composite='source-over',mode='pen',lastPoint=null,lineStart=null;
+function setupCtx(ctx){ctx.lineCap='round';ctx.lineJoin='round';ctx.miterLimit=1;ctx.imageSmoothingEnabled=true;}
+function resizeCanvasKeep(canvas,ctx,clearWhite=false){const rect=canvas.getBoundingClientRect();const ratio=Math.max(window.devicePixelRatio||1,1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(canvas.width&&canvas.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.max(1,Math.floor(rect.width*ratio));canvas.height=Math.max(1,Math.floor(rect.height*ratio));canvas.style.width=rect.width+'px';canvas.style.height=rect.height+'px';setupCtx(ctx);if(clearWhite){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}else{ctx.clearRect(0,0,canvas.width,canvas.height)}if(old.width&&old.height)ctx.drawImage(old,0,0,canvas.width,canvas.height)}
+function resizeAll(){resizeCanvasKeep(board,bctx,true);resizeCanvasKeep(qInk,qctx,false)}
+function getPoint(e,canvas){const rect=canvas.getBoundingClientRect();return{x:(e.clientX-rect.left)*(canvas.width/rect.width),y:(e.clientY-rect.top)*(canvas.height/rect.height),pressure:e.pressure&&e.pressure>0?e.pressure:1}}
+function prepareDraw(ctx,isQuestion=false){ctx.globalCompositeOperation=isQuestion?'multiply':composite;ctx.strokeStyle=isQuestion?'rgba(250,204,21,0.55)':penColor;ctx.lineWidth=isQuestion?18:penSize;ctx.lineCap='round';ctx.lineJoin='round';ctx.miterLimit=1;ctx.shadowBlur=isQuestion?0:0.2;ctx.shadowColor=penColor;}
+function drawSegment(ctx,a,b,isQuestion=false){prepareDraw(ctx,isQuestion);const dx=b.x-a.x,dy=b.y-a.y;const dist=Math.hypot(dx,dy);const step=Math.max(1,(isQuestion?8:penSize)*0.45);ctx.beginPath();ctx.moveTo(a.x,a.y);if(dist>step*2){const parts=Math.ceil(dist/step);for(let i=1;i<=parts;i++){const t=i/parts;ctx.lineTo(a.x+dx*t,a.y+dy*t)}}else{ctx.lineTo(b.x,b.y)}ctx.stroke();}
+function pointerDown(e,canvas,ctx,isQuestion=false){e.preventDefault();activeCanvas=canvas;activeCtx=ctx;canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);drawing=true;const p=getPoint(e,canvas);lastPoint=p;if(mode==='lineH'||mode==='lineV'){lineStart=p;return}drawSegment(ctx,p,{x:p.x+0.01,y:p.y+0.01},isQuestion)}
+function pointerMove(e,canvas,ctx,isQuestion=false){if(!drawing||activeCanvas!==canvas)return;e.preventDefault();if(mode==='lineH'||mode==='lineV')return;const events=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of events){const p=getPoint(ev,canvas);drawSegment(ctx,lastPoint,p,isQuestion);lastPoint=p}}
+function pointerUp(e,canvas,ctx,isQuestion=false){if(!drawing||activeCanvas!==canvas)return;e.preventDefault();if((mode==='lineH'||mode==='lineV')&&lineStart){const p=getPoint(e,canvas);prepareDraw(ctx,isQuestion);ctx.globalCompositeOperation='source-over';ctx.beginPath();if(mode==='lineH'){ctx.moveTo(lineStart.x,lineStart.y);ctx.lineTo(p.x,lineStart.y)}else{ctx.moveTo(lineStart.x,lineStart.y);ctx.lineTo(lineStart.x,p.y)}ctx.stroke();mode='pen';lineStart=null}drawing=false;lastPoint=null}
+board.addEventListener('pointerdown',e=>pointerDown(e,board,bctx,false));board.addEventListener('pointermove',e=>pointerMove(e,board,bctx,false));board.addEventListener('pointerup',e=>pointerUp(e,board,bctx,false));board.addEventListener('pointerleave',e=>pointerUp(e,board,bctx,false));
+qInk.addEventListener('pointerdown',e=>pointerDown(e,qInk,qctx,true));qInk.addEventListener('pointermove',e=>pointerMove(e,qInk,qctx,true));qInk.addEventListener('pointerup',e=>pointerUp(e,qInk,qctx,true));qInk.addEventListener('pointerleave',e=>pointerUp(e,qInk,qctx,true));
+function setPen(color){penColor=color;composite='source-over';mode='pen';penSize=Math.max(penSize,3)}function setHighlighter(){penColor='rgba(250,204,21,0.55)';composite='source-over';mode='pen'}function setSize(size){penSize=size;mode='pen'}function setLineMode(direction){composite='source-over';mode=direction==='horizontal'?'lineH':'lineV'}function setEraser(){composite='destination-out';penSize=22;mode='pen'}function clearBoard(){bctx.globalCompositeOperation='source-over';bctx.shadowBlur=0;bctx.fillStyle='#fff';bctx.fillRect(0,0,board.width,board.height)}function clearQuestionInk(){qctx.globalCompositeOperation='source-over';qctx.shadowBlur=0;qctx.clearRect(0,0,qInk.width,qInk.height)}
+window.addEventListener('resize',resizeAll);setTimeout(resizeAll,150);renderQuestion();
 </script>
 </body>
 </html>
